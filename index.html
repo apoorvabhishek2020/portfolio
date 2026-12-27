@@ -463,31 +463,107 @@
 
         setTimeout(type, 1000);
 
-        // Load private phone & email only when opened locally (never deployed publicly).
+        // Private phone & email loader — stored ONLY in your browser (localStorage)
+        // or in a gitignored local private-contact.js file. Never committed or indexed.
+        // Setup on any browser: open https://portfolio.apoorvabhishek.com/#setup
+        // Clear on any browser: open https://portfolio.apoorvabhishek.com/#clear
         (function () {
-            const isLocal =
-                location.protocol === 'file:' ||
-                location.hostname === 'localhost' ||
-                location.hostname === '127.0.0.1';
-            if (!isLocal) return;
+            const STORAGE_KEY = 'private_contact';
+            const emailCard = document.getElementById('private-email-card');
+            const emailLink = document.getElementById('private-email-link');
+            const emailText = document.getElementById('private-email-text');
+            const phoneCard = document.getElementById('private-phone-card');
+            const phoneLink = document.getElementById('private-phone-link');
+            const phoneText = document.getElementById('private-phone-text');
 
-            const s = document.createElement('script');
-            s.src = './private-contact.js';
-            s.onload = function () {
-                const c = window.PRIVATE_CONTACT;
-                if (!c) return;
-                if (c.email) {
-                    document.getElementById('private-email-link').href = 'mailto:' + c.email;
-                    document.getElementById('private-email-text').textContent = c.email;
-                    document.getElementById('private-email-card').style.display = '';
+            function readStored() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (_) {
+                    return null;
                 }
-                if (c.phone) {
-                    document.getElementById('private-phone-link').href = 'tel:' + (c.phoneHref || c.phone.replace(/[^+\d]/g, ''));
-                    document.getElementById('private-phone-text').textContent = c.phone;
-                    document.getElementById('private-phone-card').style.display = '';
+            }
+
+            function render(c) {
+                if (c && c.email) {
+                    emailLink.href = 'mailto:' + c.email;
+                    emailText.textContent = c.email;
+                    emailCard.style.display = '';
+                } else {
+                    emailLink.href = '#';
+                    emailText.textContent = '';
+                    emailCard.style.display = 'none';
                 }
-            };
-            document.body.appendChild(s);
+
+                if (c && c.phone) {
+                    phoneLink.href = 'tel:' + (c.phoneHref || c.phone.replace(/[^+\d]/g, ''));
+                    phoneText.textContent = c.phone;
+                    phoneCard.style.display = '';
+                } else {
+                    phoneLink.href = '#';
+                    phoneText.textContent = '';
+                    phoneCard.style.display = 'none';
+                }
+            }
+
+            function stripHash() {
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+
+            function loadLocalFile() {
+                const isLocal =
+                    location.protocol === 'file:' ||
+                    location.hostname === 'localhost' ||
+                    location.hostname === '127.0.0.1';
+                if (!isLocal) return;
+
+                const s = document.createElement('script');
+                s.src = './private-contact.js';
+                s.onload = function () {
+                    if (window.PRIVATE_CONTACT) render(window.PRIVATE_CONTACT);
+                };
+                document.body.appendChild(s);
+            }
+
+            function handleHash() {
+                if (location.hash === '#setup') {
+                    const existing = readStored() || {};
+                    const phoneInput = prompt('Phone number (leave blank to skip):', existing.phone || '');
+                    const emailInput = prompt('Email address (leave blank to skip):', existing.email || '');
+                    if (phoneInput !== null || emailInput !== null) {
+                        const phone = (phoneInput !== null ? phoneInput : (existing.phone || '')).trim();
+                        const email = (emailInput !== null ? emailInput : (existing.email || '')).trim();
+                        if (phone || email) {
+                            const data = { phone, email };
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+                            render(data);
+                        } else {
+                            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+                            render(null);
+                        }
+                    }
+                    stripHash();
+                    return true;
+                }
+                if (location.hash === '#clear') {
+                    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+                    render(null);
+                    stripHash();
+                    return true;
+                }
+                return false;
+            }
+
+            const stored = readStored();
+            if (stored && (stored.phone || stored.email)) {
+                render(stored);
+            } else {
+                loadLocalFile();
+            }
+
+            handleHash();
+            window.addEventListener('hashchange', handleHash);
         })();
     </script>
 </body>
