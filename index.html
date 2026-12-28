@@ -1528,12 +1528,18 @@
 
     <footer>
         <div class="container footer-inner">
-            <div>© 2026 Apoorv Abhishek</div>
+            <div>© <span id="copyrightYear">2026</span> Apoorv Abhishek</div>
             <div class="footer-mono">Built for clarity, speed &amp; privacy · Zero trackers</div>
         </div>
     </footer>
 
     <script>
+        // Keep copyright year current automatically
+        (function () {
+            const el = document.getElementById('copyrightYear');
+            if (el) el.textContent = new Date().getFullYear();
+        })();
+
         // Theme toggle (persisted per browser; defaults to dark)
         (function () {
             const root = document.documentElement;
