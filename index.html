@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apoorv Abhishek — Senior Software Engineer (SDE-3) | Platform, Security &amp; Agentic AI</title>
-    <meta name="description" content="Senior Software Engineer (SDE-3) with 9.5+ years architecting cloud-native Python microservices, enterprise DevSecOps platforms, and production Agentic AI workflows.">
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <title>Apoorv Abhishek — Senior Software Engineer (SDE-3) | Python Backend &amp; Microservices | Cloud &amp; Agentic AI</title>
+    <meta name="description" content="Senior Software Engineer (SDE-3) with 9.5+ years architecting high-availability Python microservices, cloud-native backend platforms, CI/CD security systems, and Agentic AI workflows.">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64x64.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <meta name="theme-color" content="#070b14">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://portfolio.apoorvabhishek.com/">
-    <meta property="og:title" content="Apoorv Abhishek — Senior Software Engineer (SDE-3) | Platform, Security &amp; Agentic AI">
-    <meta property="og:description" content="9.5+ years architecting cloud-native Python microservices, PCI-DSS CI/CD security platforms, and production Agentic AI workflows.">
+    <meta property="og:title" content="Apoorv Abhishek — Senior Software Engineer (SDE-3) | Python Backend &amp; Microservices">
+    <meta property="og:description" content="9.5+ years architecting high-availability Python microservices, PCI-DSS CI/CD security systems, and production GenAI / Agentic AI workflows.">
     <meta property="og:image" content="https://portfolio.apoorvabhishek.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Apoorv Abhishek — Senior Software Engineer (SDE-3) | Platform, Security &amp; Agentic AI">
-    <meta name="twitter:description" content="9.5+ years architecting cloud-native Python microservices, PCI-DSS CI/CD security platforms, and production Agentic AI workflows.">
+    <meta name="twitter:title" content="Apoorv Abhishek — Senior Software Engineer (SDE-3) | Python Backend &amp; Microservices">
+    <meta name="twitter:description" content="9.5+ years architecting high-availability Python microservices, PCI-DSS CI/CD security systems, and production GenAI / Agentic AI workflows.">
     <meta name="twitter:image" content="https://portfolio.apoorvabhishek.com/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,17 +188,12 @@
         }
 
         .brand-mark {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            display: grid;
-            place-items: center;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #fff;
-            background: linear-gradient(135deg, #0c2d6b 0%, #0284c7 100%);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
         }
 
         .nav-links {
@@ -214,8 +210,24 @@
             transition: color 0.2s var(--ease);
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: var(--text);
+        }
+
+        .nav-links a.active {
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
         }
 
         .nav-actions {
@@ -846,7 +858,6 @@
         }
 
         .cert-item.featured {
-            grid-column: span 2;
             background: linear-gradient(120deg, var(--accent-soft), var(--accent-2-soft));
             border-color: rgba(56, 189, 248, 0.35);
         }
@@ -923,37 +934,35 @@
             margin: 0 auto 30px;
         }
 
-        .contact-grid {
-            display: flex;
+        .contact-meta {
+            display: inline-flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 14px;
+            align-items: center;
+            gap: 10px 22px;
             margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-muted);
         }
 
-        .contact-card {
+        .contact-meta-item {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            padding: 14px 20px;
-            border-radius: 12px;
-            background: var(--bg-card-solid);
-            border: 1px solid var(--border);
+            gap: 8px;
+            color: var(--text-secondary);
             text-decoration: none;
-            color: var(--text);
-            font-size: 0.92rem;
-            font-weight: 500;
-            transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+            transition: color 0.2s var(--ease);
         }
 
-        .contact-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        .contact-card i {
+        a.contact-meta-item:hover {
             color: var(--accent);
-            font-size: 1.05rem;
+        }
+
+        .contact-meta-item i {
+            color: var(--accent);
         }
 
         footer {
@@ -1077,7 +1086,7 @@
     <nav>
         <div class="nav-inner">
             <a href="#home" class="brand">
-                <span class="brand-mark">AA</span>
+                <img src="./favicon-64x64.png" alt="" class="brand-mark">
                 <span>Apoorv Abhishek</span>
             </a>
             <div class="nav-links">
@@ -1106,14 +1115,14 @@
                 <div>
                     <div class="status-pill">
                         <span class="status-dot" aria-hidden="true"></span>
-                        <span>Bengaluru · India &amp; Nice, France Engineering Collaboration</span>
+                        <span>Bengaluru, India · India &amp; Nice, France Collaboration</span>
                     </div>
                     <h1 class="hero-headline">
                         Architecting <span class="gradient-text">cloud-native systems</span>, security platforms &amp; agentic AI.
                     </h1>
-                    <div class="hero-role">Senior Software Engineer (SDE-3) &nbsp;//&nbsp; Amadeus &nbsp;//&nbsp; 9.5+ Years</div>
+                    <div class="hero-role">Senior Software Engineer (SDE-3) &nbsp;//&nbsp; Python Backend &amp; Microservices &nbsp;//&nbsp; Cloud &amp; Agentic AI</div>
                     <p class="hero-lead">
-                        I design high-availability <strong>Python microservices</strong>, automated <strong>PCI-DSS CI/CD security platforms</strong> serving hundreds of developers, and production <strong>GenAI / Agentic AI</strong> workflows that eliminate noise and accelerate secure engineering delivery across <strong>Azure, Kubernetes, and OpenShift</strong>.
+                        Senior Software Engineer (SDE-3) with <strong>9.5+ years of experience</strong> architecting high-availability <strong>Python microservices</strong>, scalable cloud-native backend platforms, and automated <strong>CI/CD security systems</strong> across <strong>Azure, Kubernetes, and OpenShift</strong>—plus production <strong>GenAI / Agentic AI</strong> workflows for intelligent auto-triaging and SDLC governance.
                     </p>
                     <div class="btn-row">
                         <a href="#systems" class="btn btn-primary">
@@ -1122,7 +1131,7 @@
                         </a>
                         <a href="https://www.apoorvabhishek.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                             <i class="fa-regular fa-file-lines"></i>
-                            <span>Interactive Resume</span>
+                            <span>View Resume</span>
                         </a>
                         <a href="https://www.linkedin.com/in/apoorvabhishek" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                             <i class="fa-brands fa-linkedin"></i>
@@ -1136,11 +1145,11 @@
                         <img src="profile.jpeg" alt="Apoorv Abhishek — Senior Software Engineer (SDE-3)" class="portrait-img">
                         <div class="floating-chip chip-top">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span>Agentic AI Certified</span>
+                            <span>GitHub Agentic AI Dev</span>
                         </div>
                         <div class="floating-chip chip-bottom">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            <span>DevSecOps &amp; Platform Lead</span>
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>9.5+ Years · Amadeus</span>
                         </div>
                     </div>
                 </div>
@@ -1152,19 +1161,19 @@
             <div class="container metrics-grid reveal">
                 <div class="metric-card">
                     <div class="metric-value">9.5<span>+</span></div>
-                    <div class="metric-label">Years architecting production Python backend &amp; platform systems</div>
+                    <div class="metric-label">Years architecting Python backend &amp; cloud-native systems</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-value">100<span>s</span></div>
-                    <div class="metric-label">Developers powered by automated PCI-DSS CI/CD security gates</div>
+                    <div class="metric-label">Developers served by PCI-DSS CI/CD security gates</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-value">12<span>-eng</span></div>
-                    <div class="metric-label">Team led on architecture &amp; secure PR reviews (10 engineers mentored)</div>
+                    <div class="metric-label">Team led on architecture &amp; secure PR reviews (10 mentored)</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value">~100<span>%</span></div>
-                    <div class="metric-label">Automated test coverage across core Hexagonal microservices</div>
+                    <div class="metric-value">6<span>×</span></div>
+                    <div class="metric-label">Certified across GitHub Agentic AI, Security &amp; Azure</div>
                 </div>
             </div>
         </section>
@@ -1175,7 +1184,7 @@
                 <div class="section-eyebrow">01 / Signature Systems</div>
                 <h2 class="section-title">Selected Engineering Architecture</h2>
                 <p class="section-subtitle">
-                    Production systems built for reliability, developer velocity, and security-by-default across distributed international engineering teams.
+                    Core production systems across cloud-native microservices, automated CI/CD security, and applied GenAI workflows.
                 </p>
 
                 <div class="bento-grid">
@@ -1183,11 +1192,11 @@
                     <article class="panel span-7 reveal">
                         <div class="case-meta">
                             <span class="case-index">SYSTEM 01</span>
-                            <span class="case-badge">Amadeus · 2024 – Present</span>
+                            <span class="case-badge">Amadeus · 01/2024 – Present</span>
                         </div>
-                        <h3>Enterprise Secure SDLC &amp; CI/CD Security Platform</h3>
+                        <h3>Enterprise SDL &amp; CI/CD Security Platform</h3>
                         <p>
-                            Architected automated GitHub Actions workflows and mandatory PR quality gates embedding security scanning into everyday developer workflows across PCI-DSS-compliant repositories—serving hundreds of engineers without sacrificing release speed.
+                            Architected automated GitHub Actions security workflows and PR quality gates enforcing mandatory security controls across PCI-DSS-compliant repositories—serving hundreds of developers without slowing release velocity.
                         </p>
                         <div class="arch-flow" aria-label="Security pipeline architecture">
                             <span class="arch-node">PR / Local Dev</span>
@@ -1198,11 +1207,11 @@
                             <span class="arch-arrow">→</span>
                             <span class="arch-node">Falcon · RHACS</span>
                             <span class="arch-arrow">→</span>
-                            <span class="arch-node highlight">PCI-DSS Deploy</span>
+                            <span class="arch-node highlight">PCI-DSS Repos</span>
                         </div>
                         <ul class="case-points">
-                            <li><strong>Unified Enforcement:</strong> Automated Secret Scanning, SAST (Fortify), DAST (Qualys), SCA (BlackDuck), and Container Security (CrowdStrike Falcon, RHACS).</li>
-                            <li><strong>Global Delivery:</strong> Led India-side engineering execution in close partnership with platform teams in <strong>Nice, France</strong> (including on-site delivery).</li>
+                            <li><strong>Mandatory Gates:</strong> Automated Secret Scanning, SAST (Fortify), DAST (Qualys), SCA (BlackDuck), and Container Security (CrowdStrike Falcon, RHACS).</li>
+                            <li><strong>Engineering Standards:</strong> Embedded secure design patterns and automated quality gates into standard developer PR workflows.</li>
                         </ul>
                         <div class="chip-list">
                             <span class="chip">GitHub Actions</span>
@@ -1219,31 +1228,29 @@
                     <article class="panel span-5 reveal">
                         <div class="case-meta">
                             <span class="case-index">SYSTEM 02</span>
-                            <span class="case-badge amber">Production GenAI</span>
+                            <span class="case-badge amber">Amadeus · GenAI &amp; RAG</span>
                         </div>
                         <h3>AI-Driven Vulnerability Auto-Triaging</h3>
                         <p>
-                            Engineered GenAI and RAG-powered workflows that correlate raw SAST/SCA scan findings with live repository context—cutting triage noise and accelerating secure remediation.
+                            Engineered GenAI and RAG-powered auto-triaging workflows that correlate SAST/SCA scan findings with repository context to classify severity, filter noise, and surface actionable remediation guidance directly for engineering teams.
                         </p>
                         <div class="arch-flow" aria-label="RAG auto-triage architecture">
-                            <span class="arch-node">Scan Findings</span>
+                            <span class="arch-node">SAST / SCA</span>
                             <span class="arch-arrow">→</span>
                             <span class="arch-node highlight">RAG Context</span>
                             <span class="arch-arrow">→</span>
-                            <span class="arch-node highlight">LLM Triage</span>
+                            <span class="arch-node highlight">Severity Triage</span>
                             <span class="arch-arrow">→</span>
-                            <span class="arch-node">Actionable Fix</span>
+                            <span class="arch-node">Remediation</span>
                         </div>
                         <ul class="case-points">
-                            <li><strong>Contextual Severity:</strong> Classifies findings using codebase context rather than static alert rules alone.</li>
-                            <li><strong>Developer Velocity:</strong> Surfaces concrete remediation guidance directly inside engineering workflows.</li>
+                            <li><strong>Noise Filtering:</strong> Correlates raw scan findings with repository context to classify true severity.</li>
+                            <li><strong>Actionable Output:</strong> Delivers remediation guidance directly inside engineering workflows.</li>
                         </ul>
                         <div class="chip-list">
-                            <span class="chip">Agentic AI</span>
-                            <span class="chip">MCP</span>
+                            <span class="chip">GenAI</span>
                             <span class="chip">RAG</span>
-                            <span class="chip">LangChain</span>
-                            <span class="chip">Vector DBs</span>
+                            <span class="chip">SAST / SCA</span>
                         </div>
                     </article>
 
@@ -1255,21 +1262,22 @@
                         </div>
                         <h3>Cloud-Native Hexagonal Python Microservices</h3>
                         <p>
-                            Designed and deployed high-availability backend services engineered for strict contract safety, maintainability, and zero-trust secrets hygiene across hybrid cloud infrastructure.
+                            Designed and deployed high-availability Python (FastAPI, Pydantic, Flask) services backed by PostgreSQL on Azure Cloud and Kubernetes / OpenShift (Docker, Podman).
                         </p>
                         <ul class="case-points">
-                            <li><strong>Clean Architecture:</strong> Enforced <strong>Hexagonal Architecture</strong>, runtime schema validation (Pydantic), strict typing, and decoupled ports/adapters.</li>
-                            <li><strong>Operational Excellence:</strong> Automated secrets management, containerized builds (Docker/Podman), and near-100% automated test coverage on Azure, Kubernetes, and OpenShift.</li>
+                            <li><strong>Architecture &amp; Safety:</strong> Enforced <strong>Hexagonal Architecture</strong>, runtime schema validation, automated secrets management, and strict typing.</li>
+                            <li><strong>Quality Bar:</strong> Delivered containerized microservices maintaining near-100% automated test coverage.</li>
                         </ul>
                         <div class="chip-list">
                             <span class="chip">Python</span>
                             <span class="chip">FastAPI</span>
                             <span class="chip">Pydantic</span>
-                            <span class="chip">AsyncIO</span>
+                            <span class="chip">Flask</span>
                             <span class="chip">PostgreSQL</span>
                             <span class="chip">Azure</span>
                             <span class="chip">Kubernetes</span>
                             <span class="chip">OpenShift</span>
+                            <span class="chip">Docker &amp; Podman</span>
                         </div>
                     </article>
 
@@ -1277,22 +1285,23 @@
                     <article class="panel span-6 reveal">
                         <div class="case-meta">
                             <span class="case-index">SYSTEM 04</span>
-                            <span class="case-badge">Amadeus · 2022 – 2023</span>
+                            <span class="case-badge">Amadeus · 03/2022 – 12/2023</span>
                         </div>
                         <h3>Service Management Analytics &amp; Priority Engine</h3>
                         <p>
-                            Engineered a containerized reporting and ticket-prioritization platform empowering engineering managers to move from reactive firefighting to SLA-driven resource allocation.
+                            Engineered a containerized reporting and ticket-prioritization platform featuring multi-dimensional filtering, interactive analytics, and automated incident triage.
                         </p>
                         <ul class="case-points">
-                            <li><strong>Real-Time Analytics:</strong> Multi-dimensional filtering, custom groupings, and live interactive dashboards powered by Django, DRF, and WebSockets.</li>
-                            <li><strong>Priority Score Algorithm:</strong> Custom SLA-weighted scoring model automating incident triage and surfacing high-impact bottlenecks.</li>
+                            <li><strong>Interactive Reporting:</strong> Built with Python, Django, DRF, WebSockets, and Docker for real-time visibility and filtering.</li>
+                            <li><strong>Priority Score Algorithm:</strong> Custom SLA-weighted algorithm automating incident triage and optimizing engineering resource allocation.</li>
                         </ul>
                         <div class="chip-list">
+                            <span class="chip">Python</span>
                             <span class="chip">Django</span>
                             <span class="chip">DRF</span>
                             <span class="chip">WebSockets</span>
                             <span class="chip">Docker</span>
-                            <span class="chip">SLA Algorithms</span>
+                            <span class="chip">SLA Priority Score</span>
                         </div>
                     </article>
                 </div>
@@ -1305,7 +1314,7 @@
                 <div class="section-eyebrow">02 / Career Trajectory</div>
                 <h2 class="section-title">Experience &amp; Leadership</h2>
                 <p class="section-subtitle">
-                    Consistent upward progression from systems engineering to cross-geography technical leadership.
+                    Summary of roles, scope, and progression across Amadeus and Infosys. See Signature Systems above for architecture details.
                 </p>
 
                 <div class="timeline">
@@ -1313,7 +1322,7 @@
                         <div class="exp-side">
                             <div class="exp-period">03/2022 – Present</div>
                             <div class="exp-company">Amadeus</div>
-                            <div class="exp-loc">Bengaluru, India · Nice, France</div>
+                            <div class="exp-loc">Bengaluru, India</div>
                             <span class="exp-highlight">
                                 <i class="fa-solid fa-award"></i>
                                 Employee of the Quarter
@@ -1322,12 +1331,12 @@
                         <div>
                             <h3 class="exp-role">Software Development Engineer - 3 (SDE-3)</h3>
                             <div class="exp-sub">Promoted from SDE-2 &nbsp;·&nbsp; Consistent Outstanding Performer</div>
-                            <ul class="case-points">
-                                <li><strong>Cloud-Native Backend Microservices:</strong> Architected high-availability <strong>Python (FastAPI, Pydantic, Flask)</strong> services backed by <strong>PostgreSQL</strong> on <strong>Azure Cloud, Kubernetes, and OpenShift (Docker, Podman)</strong>, enforcing Hexagonal Architecture, strict typing, automated secrets management, and near-100% test coverage.</li>
-                                <li><strong>Enterprise SDL &amp; CI/CD Security Platform:</strong> Designed mandatory <strong>GitHub Actions</strong> security gates covering Secret Scanning, <strong>SAST (Fortify)</strong>, <strong>DAST (Qualys)</strong>, <strong>SCA (BlackDuck)</strong>, and <strong>Container Security (CrowdStrike Falcon, RHACS)</strong> across <strong>PCI-DSS-compliant</strong> repos serving hundreds of developers.</li>
-                                <li><strong>AI-Driven Vulnerability Auto-Triaging:</strong> Engineered <strong>GenAI &amp; RAG</strong> workflows correlating SAST/SCA scan results with repository context to classify severity, reduce noise, and deliver actionable remediation guidance.</li>
-                                <li><strong>Cross-Geo Technical Leadership:</strong> Served as India engineering lead partnering with teams in <strong>Nice, France</strong> (including on-site delivery); mentored <strong>10 engineers</strong> and led architecture and secure PR reviews across a <strong>12-member team</strong>.</li>
-                                <li><strong>Analytics &amp; Priority Engine (03/2022 – 12/2023):</strong> Built a containerized <strong>Django / DRF / WebSockets</strong> platform with multi-dimensional filtering and a custom <strong>SLA-weighted Priority Score algorithm</strong> optimizing incident triage and resource allocation.</li>
+                            <p style="margin-bottom: 14px;">
+                                Own end-to-end architecture and delivery across the four production systems highlighted above—spanning cloud-native Python microservices, enterprise CI/CD security gates, GenAI auto-triaging, and service analytics.
+                            </p>
+                            <ul class="case-points" style="margin-bottom: 0;">
+                                <li><strong>Cross-Geo Leadership:</strong> Served as India engineering lead partnering with platform teams in <strong>Nice, France</strong> (including on-site delivery).</li>
+                                <li><strong>Mentorship &amp; Quality Bar:</strong> Mentored <strong>10 engineers</strong> and drove architecture and secure PR reviews across a <strong>12-member team</strong>, enforcing coding standards, secure design patterns, and automated quality gates.</li>
                             </ul>
                         </div>
                     </article>
@@ -1345,10 +1354,10 @@
                         <div>
                             <h3 class="exp-role">Technology Analyst</h3>
                             <div class="exp-sub">Promoted twice from Systems Engineer &nbsp;·&nbsp; Nearly 5 years</div>
-                            <ul class="case-points">
-                                <li><strong>Backend Development (Python &amp; Flask):</strong> Built <strong>Python (Flask)</strong> REST APIs and an automated unstructured-data classification workflow backed by <strong>SQL</strong>, improving document categorization and retrieval at scale.</li>
-                                <li><strong>Enterprise Workflow Automation:</strong> Automated recurring operational and reporting workflows in <strong>Python</strong> across global applications for an international energy-sector client, significantly reducing manual effort.</li>
-                                <li><strong>Delivery Excellence:</strong> Awarded <strong>Most Valuable Player (MVP) twice (2019, 2021)</strong> and the <strong>Infosys Insta Award</strong> for independent delivery quality and automation impact.</li>
+                            <ul class="case-points" style="margin-bottom: 0;">
+                                <li><strong>Backend Development (Python &amp; Flask):</strong> Contributed to <strong>Python (Flask)</strong> REST APIs and an automated unstructured-data classification workflow backed by <strong>SQL</strong>, improving document categorization and retrieval for end users.</li>
+                                <li><strong>Workflow Automation:</strong> Automated recurring operational and reporting tasks using <strong>Python</strong> across global enterprise applications for an international energy-sector client, reducing manual team effort.</li>
+                                <li><strong>Progression &amp; Recognition:</strong> Promoted twice over nearly 5 years from Systems Engineer to Technology Analyst; awarded <strong>Most Valuable Player (MVP) twice (2019, 2021)</strong> and the <strong>Infosys Insta Award</strong> for delivery quality and automation.</li>
                             </ul>
                         </div>
                     </article>
@@ -1362,21 +1371,21 @@
                 <div class="section-eyebrow">03 / Capabilities</div>
                 <h2 class="section-title">Technical Depth &amp; Stack</h2>
                 <p class="section-subtitle">
-                    End-to-end ownership from clean backend architecture to cloud infrastructure, supply-chain security, and agentic AI.
+                    Core skills across backend engineering, cloud platforms, application security, and applied Agentic AI.
                 </p>
 
                 <div class="cap-grid">
                     <div class="panel reveal">
                         <div class="cap-icon"><i class="fa-solid fa-layer-group"></i></div>
                         <h3>Backend &amp; Architecture</h3>
-                        <p>Designing resilient, type-safe, high-throughput APIs and clean modular boundaries built to evolve under heavy team scale.</p>
+                        <p>Designing high-availability Python microservices, clean modular boundaries, and maintainable API contracts.</p>
                         <div class="cap-list">
                             <span class="chip">Python</span>
                             <span class="chip">FastAPI</span>
                             <span class="chip">Pydantic</span>
-                            <span class="chip">Django &amp; DRF</span>
+                            <span class="chip">Django</span>
                             <span class="chip">Flask</span>
-                            <span class="chip">REST &amp; WebSockets</span>
+                            <span class="chip">REST APIs &amp; WebSockets</span>
                             <span class="chip">Microservices</span>
                             <span class="chip">Hexagonal Architecture</span>
                             <span class="chip">AsyncIO</span>
@@ -1386,7 +1395,7 @@
                     <div class="panel reveal">
                         <div class="cap-icon"><i class="fa-solid fa-cloud"></i></div>
                         <h3>Cloud, Data &amp; Platform</h3>
-                        <p>Production container orchestration, relational data modeling, and automated CI/CD foundations engineered for zero-friction shipping.</p>
+                        <p>Containerized deployments, relational databases, and automated CI/CD workflows across modern cloud platforms.</p>
                         <div class="cap-list">
                             <span class="chip">Microsoft Azure</span>
                             <span class="chip">Kubernetes</span>
@@ -1401,9 +1410,9 @@
                     <div class="panel reveal">
                         <div class="cap-icon amber"><i class="fa-solid fa-shield-halved"></i></div>
                         <h3>Security &amp; Agentic AI</h3>
-                        <p>Bridging enterprise application security with applied LLM orchestration, RAG pipelines, and tool-using developer agents.</p>
+                        <p>Automated Secure SDLC pipelines, container security, and GenAI / RAG workflows for intelligent engineering governance.</p>
                         <div class="cap-list">
-                            <span class="chip">Secure SDLC</span>
+                            <span class="chip">Secure SDLC &amp; CI/CD Gates</span>
                             <span class="chip">Fortify (SAST)</span>
                             <span class="chip">Qualys (DAST)</span>
                             <span class="chip">BlackDuck (SCA)</span>
@@ -1424,7 +1433,7 @@
                 <div class="section-eyebrow">04 / Credentials</div>
                 <h2 class="section-title">Certifications, Awards &amp; Education</h2>
                 <p class="section-subtitle">
-                    Verified industry credentials across Agentic AI, cloud engineering, and enterprise application security.
+                    Industry certifications across Agentic AI, security, cloud development, and Python engineering.
                 </p>
 
                 <div class="cred-grid">
@@ -1451,7 +1460,7 @@
                                 <i class="fa-solid fa-brain"></i>
                                 <span>Microsoft Azure Certified AI Practitioner</span>
                             </div>
-                            <div class="cert-item" style="grid-column: span 2;">
+                            <div class="cert-item">
                                 <i class="fa-brands fa-python"></i>
                                 <span>Microsoft Certified Python Developer</span>
                             </div>
@@ -1462,15 +1471,15 @@
                         <h3><i class="fa-solid fa-trophy" style="color: var(--accent-2); margin-right: 8px;"></i>Honors &amp; Education</h3>
                         <div class="award-item">
                             <h4><i class="fa-solid fa-star"></i>Consistent Outstanding Performer</h4>
-                            <p>Amadeus — India technical lead partnering with teams in Nice, France.</p>
+                            <p>Amadeus — Recognized for consistent technical delivery and leadership.</p>
                         </div>
                         <div class="award-item">
                             <h4><i class="fa-solid fa-award"></i>Employee of the Quarter</h4>
-                            <p>Amadeus — Architected &amp; deployed scalable Azure security microservices.</p>
+                            <p>Amadeus — Recognized for engineering impact and execution.</p>
                         </div>
                         <div class="award-item">
-                            <h4><i class="fa-solid fa-medal"></i>2× MVP Award (2019, 2021) &amp; Insta Award</h4>
-                            <p>Infosys — Recognized for delivery speed, ownership, and automation.</p>
+                            <h4><i class="fa-solid fa-medal"></i>2× MVP (2019, 2021) &amp; Infosys Insta Award</h4>
+                            <p>Infosys — Recognized for delivery quality and automation.</p>
                         </div>
                         <div class="edu-block">
                             <div class="edu-label">Education · 08/2013 – 06/2017</div>
@@ -1489,7 +1498,7 @@
                     <div class="section-eyebrow" style="justify-content: center;">05 / Connect</div>
                     <h2 class="section-title">Open to high-impact engineering conversations.</h2>
                     <p class="section-subtitle">
-                        Reach out for Staff/Principal backend architecture, platform &amp; DevSecOps leadership, or production Agentic AI engineering roles.
+                        Reach out for Senior Software Engineer (SDE-3) opportunities in Python backend microservices, cloud security platforms, or Agentic AI engineering.
                     </p>
                     <div class="btn-row" style="justify-content: center;">
                         <a href="https://www.linkedin.com/in/apoorvabhishek" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -1502,23 +1511,15 @@
                         </a>
                     </div>
 
-                    <div class="contact-grid">
-                        <a class="contact-card" id="private-email-card" href="#" style="display: none;">
-                            <i class="fa-solid fa-envelope"></i>
-                            <span id="private-email-text"></span>
-                        </a>
-                        <a class="contact-card" href="https://www.linkedin.com/in/apoorvabhishek" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-meta">
+                        <a class="contact-meta-item" href="https://www.linkedin.com/in/apoorvabhishek" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-linkedin"></i>
                             <span>linkedin.com/in/apoorvabhishek</span>
                         </a>
-                        <a class="contact-card" id="private-phone-card" href="#" style="display: none;">
-                            <i class="fa-solid fa-phone"></i>
-                            <span id="private-phone-text"></span>
-                        </a>
-                        <div class="contact-card">
+                        <span class="contact-meta-item">
                             <i class="fa-solid fa-location-dot"></i>
                             <span>Bengaluru, India</span>
-                        </div>
+                        </span>
                     </div>
                 </div>
             </div>
@@ -1566,6 +1567,25 @@
             }, { passive: true });
         })();
 
+        // Active nav link highlight on scroll
+        (function () {
+            const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+            const sections = links
+                .map(a => document.querySelector(a.getAttribute('href')))
+                .filter(Boolean);
+            if (!('IntersectionObserver' in window) || !sections.length) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = '#' + entry.target.id;
+                        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+                    }
+                });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+            sections.forEach(sec => observer.observe(sec));
+        })();
+
         // Reveal on scroll
         (function () {
             const items = document.querySelectorAll('.reveal');
@@ -1592,107 +1612,6 @@
                 card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
             });
         });
-
-        // Private phone & email loader — stored ONLY in your browser (localStorage)
-        // or in a gitignored local private-contact.js file. Never committed or indexed.
-        // Setup on any browser: open https://portfolio.apoorvabhishek.com/#setup
-        // Clear on any browser: open https://portfolio.apoorvabhishek.com/#clear
-        (function () {
-            const STORAGE_KEY = 'private_contact';
-            const emailCard = document.getElementById('private-email-card');
-            const emailText = document.getElementById('private-email-text');
-            const phoneCard = document.getElementById('private-phone-card');
-            const phoneText = document.getElementById('private-phone-text');
-
-            function readStored() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    return raw ? JSON.parse(raw) : null;
-                } catch (_) {
-                    return null;
-                }
-            }
-
-            function render(c) {
-                if (c && c.email) {
-                    emailCard.href = 'mailto:' + c.email;
-                    emailText.textContent = c.email;
-                    emailCard.style.display = '';
-                } else {
-                    emailCard.href = '#';
-                    emailText.textContent = '';
-                    emailCard.style.display = 'none';
-                }
-
-                if (c && c.phone) {
-                    phoneCard.href = 'tel:' + (c.phoneHref || c.phone.replace(/[^+\d]/g, ''));
-                    phoneText.textContent = c.phone;
-                    phoneCard.style.display = '';
-                } else {
-                    phoneCard.href = '#';
-                    phoneText.textContent = '';
-                    phoneCard.style.display = 'none';
-                }
-            }
-
-            function stripHash() {
-                history.replaceState(null, '', location.pathname + location.search);
-            }
-
-            function loadLocalFile() {
-                const isLocal =
-                    location.protocol === 'file:' ||
-                    location.hostname === 'localhost' ||
-                    location.hostname === '127.0.0.1';
-                if (!isLocal) return;
-
-                const s = document.createElement('script');
-                s.src = './private-contact.js';
-                s.onload = function () {
-                    if (window.PRIVATE_CONTACT) render(window.PRIVATE_CONTACT);
-                };
-                document.body.appendChild(s);
-            }
-
-            function handleHash() {
-                if (location.hash === '#setup') {
-                    const existing = readStored() || {};
-                    const phoneInput = prompt('Phone number (leave blank to skip):', existing.phone || '');
-                    const emailInput = prompt('Email address (leave blank to skip):', existing.email || '');
-                    if (phoneInput !== null || emailInput !== null) {
-                        const phone = (phoneInput !== null ? phoneInput : (existing.phone || '')).trim();
-                        const email = (emailInput !== null ? emailInput : (existing.email || '')).trim();
-                        if (phone || email) {
-                            const data = { phone, email };
-                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
-                            render(data);
-                        } else {
-                            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-                            render(null);
-                        }
-                    }
-                    stripHash();
-                    return true;
-                }
-                if (location.hash === '#clear') {
-                    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-                    render(null);
-                    stripHash();
-                    return true;
-                }
-                return false;
-            }
-
-            const stored = readStored();
-            if (stored && (stored.phone || stored.email)) {
-                render(stored);
-            } else {
-                loadLocalFile();
-            }
-
-            handleHash();
-            window.addEventListener('hashchange', handleHash);
-        })();
     </script>
 </body>
 </html>
